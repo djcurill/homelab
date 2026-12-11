@@ -1,0 +1,6 @@
+- name: debugging
+  hosts: k3s_cluster
+
+  tasks:
+  - debug:
+      msg: "{{groups['server'][0]}}"

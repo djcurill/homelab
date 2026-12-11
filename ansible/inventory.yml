@@ -1,20 +1,10 @@
-all:
-  vars:
-    ansible_user: me
-    ansible_ssh_private_key_file: ~/.ssh/id_rsa
+---
+k3s_cluster:
   children:
-    control_plane:
+    server:
       hosts:
-        k3s-cp-01:
-          ansible_host: 192.168.1.101
-    workers:
+        192.168.1.101:
+    agent:
       hosts:
-        k3s-w-01:
-          ansible_host: 192.168.1.102
-        k3s-w-02:
-          ansible_host: 192.168.1.103
-    cluster:
-      children:
-        control_plane:
-        workers:
-
+        192.168.1.102:
+        192.168.1.103:

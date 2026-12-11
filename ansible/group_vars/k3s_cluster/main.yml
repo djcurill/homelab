@@ -1,0 +1,12 @@
+k3s_version: v1.37.3+k3s1
+token: "{{ vault_k3s_token }}"
+
+api_endpoint: "{{hostvars[groups['server'][0]]['ansible_host'] | default(groups['server'][0])}}"
+cluster_context: homelab
+api_port: 6443
+
+# create embedded etcd instead of sqlite db. Needed for HA cluster in the future
+cluster-init: true
+
+# let k3s-ansible manage firewall
+manage_firewall: true

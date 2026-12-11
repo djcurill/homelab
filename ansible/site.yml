@@ -1,0 +1,36 @@
+---
+- name: validate vars
+  hosts: k3s_cluster
+  gather_facts: true
+  tasks:
+    - name: validate groups
+      ansible.builtin.assert:
+        that:
+          - "'server' in groups"
+          - "'agent' in groups"
+          - groups["server"] | length > 0
+          - groups["agent"] | length > 0
+        fail_msg: "ansible inventory needs a 'server' and 'agent' group"
+      run_once: true
+
+- name: k3s prereq
+  hosts: k3s_cluster
+  become: true
+  gather_facts: false
+  roles:
+    - role: k3s.orchestration.prereq
+
+- name: setup k3s server
+  hosts: server
+  gather_facts: false
+  become: true
+  serial: "{{ k3s_server_serial | default('100%') }}" # run 1 at a time
+  roles:
+    - role: k3s.orchestration.k3s_server
+
+- name: setup k3s agents
+  gather_facts: false
+  hosts: agent
+  become: true
+  roles:
+    - role: k3s.orchestration.k3s_agent

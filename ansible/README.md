@@ -16,7 +16,7 @@ uv pip install ansible
 We use the `inventory.yml` to configure connections to single servers and/or groups of servers. For a cluster, we have our `workers` and our `control_plane`. We can ping a specific group to test connectivity with:
 
 ```bash
-ansible control_plan -m ping
+ansible control_plane -m ping
 ```
 
 ## Adhoc Commands
