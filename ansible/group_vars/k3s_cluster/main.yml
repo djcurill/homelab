@@ -10,3 +10,8 @@ cluster-init: true
 
 # let k3s-ansible manage firewall
 manage_firewall: true
+
+# config file for the server setup
+server_config_yaml: |
+  disable:
+    - servicelb
