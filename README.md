@@ -6,7 +6,8 @@ Repository hosting my homelab configurations
 
 ### direnv
 
-We use `direnv` to manage env vars in `.env` files within subdirs. The `.env` files are never commited to source control.
+We use `direnv` to manage env vars in `.env` files within subdirs. The `direnv` tool can be installed using brew.
+The `.env` files are never commited to source control.
 
 In the project root dir, run:
 

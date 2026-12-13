@@ -59,3 +59,6 @@ etc-pihole/
 # terraform
 *.tfvars
 .terraform
+*.tfstate
+*.tfstate.backup
+.terraform/
