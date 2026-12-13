@@ -15,7 +15,7 @@ module "my_vm" {
   ssh_public_key = trimspace(data.local_file.ssh_public_key.content)
 
   # Optional overrides (shown with defaults)
-  memory_gb = 4
+  memory_mb = 4
   disk_size = 20
   cpu_cores = 2
 }
@@ -34,7 +34,7 @@ module "my_vm" {
 | `dns_servers` | list(string) | `["1.1.1.1"]` | DNS servers |
 | `cpu_cores` | number | `2` | CPU cores |
 | `cpu_type` | string | `"host"` | CPU type |
-| `memory_gb` | number | `4` | Memory in GB (converted to MB internally) |
+| `memory_mb` | number | `4` | Memory in MiB |
 | `disk_size` | number | `20` | Disk size in GB |
 | `disk_datastore_id` | string | `"local-lvm"` | Datastore for VM disk |
 | `disk_interface` | string | `"scsi0"` | Disk interface |

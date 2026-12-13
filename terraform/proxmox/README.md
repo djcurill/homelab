@@ -26,7 +26,7 @@ module "my_new_vm" {
   template_vm_id = var.template_vm_id
   ip_address     = "192.168.1.110/16"
   ssh_public_key = trimspace(data.local_file.ssh_public_key.content)
-  memory_gb      = 8
+  memory_mb      = 4 * 1024
   disk_size      = 50
 }
 ```

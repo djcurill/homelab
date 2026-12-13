@@ -47,8 +47,8 @@ resource "proxmox_virtual_environment_vm" "this" {
   }
 
   memory {
-    dedicated = var.memory_gb * 1024
-    floating  = var.memory_gb * 1024
+    dedicated = var.memory_mb
+    floating  = var.memory_mb
   }
 
   disk {

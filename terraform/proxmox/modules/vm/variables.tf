@@ -43,9 +43,9 @@ variable "cpu_type" {
   default = "host"
 }
 
-variable "memory_gb" {
+variable "memory_mb" {
   type        = number
-  default     = 4
+  default     = 4 * 1024
   description = "Memory in GB (converted to MB internally)"
 }
 

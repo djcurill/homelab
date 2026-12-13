@@ -49,6 +49,14 @@ from accidentally assigning those IPs to other devices via DHCP.
 | k3s-worker-1       | `192.168.1.102` | Kubernetes worker        |
 | k3s-worker-2       | `192.168.1.103` | Kubernetes worker        |
 
+## MetalLb
+
+We use metallb.io to manage external access to cluster app. Metallb assigns external ip selects from the the address pool:
+
+```text
+192.168.1.200-192.168.1.220
+```
+
 ---
 
 ## Notes
