@@ -1,0 +1,23 @@
+replicaCount: 1
+
+# only need leader electoin if we have more than 1 replica
+leaderElect: false
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+
+# webhook is used to validate external secret store specs
+webhook:
+  replicaCount: 1
+  podDisruptionBudget:
+    enabled: false
+
+# only need this if not using cert-manager
+certController:
+  replicaCount: 1
+  create: true
+
