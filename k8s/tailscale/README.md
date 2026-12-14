@@ -10,4 +10,5 @@ The Tailscale Kubernetes Operator provides a Kubernetes-native way to ensure sec
 ```bash
 helm repo add tailscale https://pkgs.tailscale.com/helmcharts
 helm repo update
+helm install tailscale-operator tailscale/tailscale-operator -f values.yml
 ```

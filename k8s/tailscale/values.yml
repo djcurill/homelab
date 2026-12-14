@@ -1,19 +1,5 @@
-# Operator oauth credentials. If unset a Secret named <fullname>-oauth
-# (operator-oauth by default) must be precreated or oauthSecretVolume needs to
-# be adjusted. This block will be overridden by oauthSecretVolume, if set.
-oauth:
-  # The Client ID the operator will authenticate with.
-  clientId: ""
-  # If set a Kubernetes Secret with the provided value will be created in
-  # the operator namespace, and mounted into the operator Pod. Takes precedence
-  # over oauth.audience.
-  clientSecret: ""
-  # The audience for oauth.clientId if using a workload identity federation
-  # OAuth client. Mutually exclusive with oauth.clientSecret.
-  # See https://tailscale.com/kb/1581/workload-identity-federation.
-  audience: ""
-
 # URL of the control plane to be used by all resources managed by the operator.
+# Only use a custom URL if self hosting with headscale
 loginServer: ""
 
 # Secret volume.
@@ -21,20 +7,9 @@ loginServer: ""
 # The volume needs to contain two files named `client_id` and `client_secret`.
 # If unset the volume will reference the Secret named operator-oauth.
 # This block will override the oauth block.
-oauthSecretVolume: {}
-  # csi:
-  #   driver: secrets-store.csi.k8s.io
-  #   readOnly: true
-  #   volumeAttributes:
-  #     secretProviderClass: tailscale-oauth
-  #
-  ## NAME is pre-defined!
-
-# installCRDs determines whether tailscale.com CRDs should be installed as part
-# of chart installation. We do not use Helm's CRD installation mechanism as that
-# does not allow for upgrading CRDs.
-# https://helm.sh/docs/chart_best_practices/custom_resource_definitions/
-installCRDs: true
+oauthSecretVolume:
+  secret:
+    secretName: tailscale-oauth-client
 
 operatorConfig:
   # ACL tags that operator's Tailscale device will be tagged with.
@@ -57,7 +32,12 @@ operatorConfig:
   nodeSelector:
     kubernetes.io/os: linux
 
-  resources: {}
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
 
   # Specifies annotations for deployment
   annotations: {}
