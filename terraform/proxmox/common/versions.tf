@@ -7,8 +7,12 @@ terraform {
       version = "~> 0.119"
     }
     local = {
-      source = "hashicorp/local"
+      source  = "hashicorp/local"
       version = "~> 2.9"
+    }
+    onepassword = {
+      source  = "1Password/onepassword"
+      version = "~> 3.5.0"
     }
   }
 }

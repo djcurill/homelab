@@ -1,0 +1,2 @@
+- Setup tailscale operator with oidc
+- setup certmanager + buy domain
