@@ -1,0 +1,11 @@
+- name: Verify admin user SSH works
+  ansible.builtin.command: id -u
+  register: admin_ssh_check
+  failed_when: admin_ssh_check.stdout != "0"
+  delegate_to: "{{ inventory_hostname }}"
+  vars:
+    ansible_user: "{{ admin_user }}"
+
+- name: Test
+  ansible.builtin.debug:
+    msg: "{{ admin_ssh_check }}"

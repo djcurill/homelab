@@ -1,0 +1,53 @@
+# tasks file for tailscale
+- name: Ensure tailscale auth key is defined
+  ansible.builtin.assert:
+    that:
+      - tailscale_auth_key != ""
+    fail_msg: "tailscale_auth_key variable is undefined."
+
+- name: Linux codename
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['os_family'] == 'Debian'
+    fail_msg: "got: {{ ansible_facts['os_family'] }}; wanted: 'Debian'"
+
+- name: Create directory to store tailscale keyrings
+  ansible.builtin.file:
+    state: directory
+    mode: "0755"
+    name: /etc/apt/keyrings
+
+- name: Add tailscale repo
+  ansible.builtin.deb822_repository:
+    name: tailscale
+    types: deb
+    uris: "https://pkgs.tailscale.com/stable/{{ ansible_facts['os_family'] | lower }}"
+    signed_by: "https://pkgs.tailscale.com/stable/debian/{{ ansible_facts['distribution_release'] }}.noarmor.gpg"
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: main
+
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+    name: tailscale
+
+- name: Start tailscale systemd
+  ansible.builtin.systemd:
+    name: tailscaled
+    enabled: true
+    state: started
+
+- name: Check tailscale status
+  ansible.builtin.command:
+    cmd: tailscale status
+  changed_when: false
+  failed_when: false
+  register: tailscale_status
+
+- name: Tailscale up
+  become: true
+  when: ansible_facts["hostname"] | lower not in tailscale_status.stdout | lower
+  ansible.builtin.command:
+    cmd: tailscale up --auth-key="{{ tailscale_auth_key }}" --accept-dns="{{ tailscale_accept_dns }}"
+  changed_when: true
+  no_log: true

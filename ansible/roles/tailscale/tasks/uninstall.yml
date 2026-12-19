@@ -1,0 +1,9 @@
+- name: Uninstall tailscale
+  ansible.builtin.apt:
+    name: tailscale
+    state: absent
+
+- name: Remove tailscale files
+  ansible.builtin.file:
+    state: absent
+    path: /var/lib/tailscale/tailscaled.state

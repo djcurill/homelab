@@ -1,0 +1,10 @@
+- name: Setup admin user
+  hosts: "{{ target_host }}"
+  become: true
+  vars:
+    ansible_user: root
+  roles:
+  - role: admin_user
+    vars:
+      admin_user: debian
+      admin_user_pub_key: "{{ lookup('file', '~/.ssh/id_rsa.pub' )}}"

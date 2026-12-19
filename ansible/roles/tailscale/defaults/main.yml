@@ -1,0 +1,4 @@
+# defaults file for tailscale
+tailscale_state: present
+tailscale_accept_dns: false
+tailscale_auth_key: "{{ vault_tailscale_auth_key | default('') }}"

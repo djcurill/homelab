@@ -1,0 +1,64 @@
+---
+- name: Require web password
+  ansible.builtin.assert:
+    that: pihole_web_password is defined
+    fail_msg: "pihole_web_password is undefined"
+
+# tasks file for pihole
+- name: Install dependencies
+  ansible.builtin.apt:
+    update_cache: true
+    pkg:
+      - curl
+
+- name: Create pihole configuration directory
+  ansible.builtin.file:
+    state: directory
+    path: /etc/pihole
+    mode: "0755"
+
+- name: Pre-seed pihole.toml
+  ansible.builtin.template:
+    src: default.toml.j2
+    dest: /etc/pihole/pihole.toml
+    mode: "0644"
+    force: false
+
+- name: Download pihole installer
+  ansible.builtin.get_url:
+    url: https://install.pi-hole.net
+    dest: /usr/local/src/pihole-install.sh
+    mode: "0755"
+
+- name: Install pihole
+  ansible.builtin.command:
+    cmd: /usr/local/src/pihole-install.sh --unattended
+    creates: /usr/local/bin/pihole
+
+- name: Check if API pass is set
+  ansible.builtin.command: pihole-FTL --config webserver.api.pwhash
+  changed_when: false
+  register: pihole_pwhash
+
+- name: Set password if empty
+  ansible.builtin.command:
+    argv:
+      - pihole
+      - setpassword
+      - "{{ pihole_web_password }}"
+  changed_when: true
+  when: pihole_pwhash.stdout | trim == ""
+  no_log: true
+
+- name: Check dns listeningMode
+  ansible.builtin.command:
+    cmd: pihole-FTL --config dns.listeningMode
+  register: pihole_current_dns_listening_mode
+  changed_when: false
+
+- name: Set dns listeningMode
+  ansible.builtin.command:
+    cmd: pihole-FTL --config dns.listeningMode "ALL"
+  when: pihole_current_dns_listening_mode.stdout | trim != pihole_dns_listening_mode
+  changed_when: true
+

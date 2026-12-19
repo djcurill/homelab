@@ -1,0 +1,4 @@
+- name: Uninstall pihole
+  ansible.builtin.command:
+    cmd: pihole uninstall
+    removes: /usr/local/bin/pihole

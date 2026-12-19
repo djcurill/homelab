@@ -1,0 +1,3 @@
+# defaults file for unbound
+unbound_interface: "127.0.0.1"
+unbound_port: 5335

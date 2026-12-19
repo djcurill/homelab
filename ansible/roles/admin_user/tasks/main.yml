@@ -1,0 +1,42 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for admin_user
+- name: Ensure python3 is installed
+  ansible.builtin.raw: |
+    apt-get update && apt-get install -y python3 sudo
+  changed_when: false
+
+- name: Create admin user
+  ansible.builtin.user:
+    append: true
+    name: "{{ admin_user }}"
+    comment: "admin user"
+    uid: 1000
+    shell: /bin/bash
+    groups: sudo
+    create_home: true
+
+- name: Setup admin user ssh
+  ansible.posix.authorized_key:
+    user: "{{ admin_user }}"
+    key: "{{ admin_user_pub_key }}"
+
+- name: Allow passwordless sudo
+  ansible.builtin.copy:
+    dest: "/etc/sudoers.d/{{ admin_user }}"
+    content: "{{ admin_user }} ALL=(ALL) NOPASSWD:ALL\n"
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s
+
+- ansible.builtin.import_tasks: verify.yml
+
+- name: Disable root SSH
+  ansible.builtin.lineinfile:
+    dest: /etc/ssh/sshd_config
+    regexp: '^#?PermitRootLogin'
+    line: PermitRootLogin No
+    validate: /usr/sbin/sshd -t -f %s
+    insertbefore: '^Match'
+    firstmatch: true
+  when: admin_ssh_check is succeeded
+  notify: Restart SSH

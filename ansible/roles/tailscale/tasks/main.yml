@@ -1,0 +1,12 @@
+- name: Validate tailscale state var
+  ansible.builtin.assert:
+    that: tailscale_state in ['present', 'absent']
+    fail_msg: "tailscale_state var must be either 'present' or 'absent'"
+
+- name: Install tailscale
+  ansible.builtin.include_tasks: install.yml
+  when: tailscale_state == "present"
+
+- name: Uninstall tailscale
+  ansible.builtin.include_tasks: uninstall.yml
+  when: tailscale_state == "absent"
