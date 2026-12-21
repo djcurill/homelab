@@ -2,6 +2,10 @@
   ansible.builtin.include_tasks: install.yml
   when: pihole_state == "present"
 
+- name: Update Pihole cfg
+  ansible.builtin.include_tasks: configuration.yml
+  when: pihole_state == "present" or pihole_state == "update_cfg"
+
 - name: Include uninstall tasks
   ansible.builtin.include_tasks: uninstall.yml
   when: pihole_state == "absent"

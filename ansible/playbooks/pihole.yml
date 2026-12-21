@@ -2,14 +2,17 @@
   hosts: pihole
   become: true
   roles:
-    - role: unbound
+    # - role: unbound
     - role: pihole
       vars:
         pihole_web_password: "{{ vault_pihole_web_password }}"
         pihole_dns_listening_mode: "ALL"
         pihole_state: "{{ state | default('present') }}"
-    - role: tailscale
-      vars:
-        tailscale_auth_key: "{{ vault_tailscale_auth_key }}"
-        tailscale_accept_dns: false
-        tailscale_state: "{{ state | default('present') }}"
+        pihole_dnsmasq_entries:
+          - "address=/danus.xyz/100.79.28.70"
+          - "address=/lan.danus.xyz/192.168.2.200"
+    # - role: tailscale
+    #   vars:
+    #     tailscale_auth_key: "{{ vault_tailscale_auth_key }}"
+    #     tailscale_accept_dns: false
+    #     tailscale_state: "{{ state | default('present') }}"

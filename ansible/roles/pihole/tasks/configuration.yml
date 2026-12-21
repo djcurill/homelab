@@ -1,0 +1,10 @@
+- name: Set dnsmasq lines
+  become: true
+  when: pihole_dnsmasq_entries | length > 0
+  changed_when: false
+  ansible.builtin.command:
+    argv:
+      - pihole-FTL
+      - --config
+      - misc.dnsmasq_lines
+      - "{{ pihole_dnsmasq_entries | to_json }}"

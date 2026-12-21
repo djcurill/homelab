@@ -35,9 +35,19 @@
   // Make the k8s operator the owner of the `k8s` tag. This tag will be assigned
   // to proxy pods create by the Tailscale operator
   "tagOwners": {
-    "tag:k8s-operator": [],
+    "tag:k8s-operator": [
+      "autogroup:admins"
+    ],
     "tag:k8s": [
       "tag:k8s-operator"
     ]
+  },
+  // Allow exposed services with tag:k8s to backend machined tagged with k8s
+  "autoApprovers": {
+    "services": {
+      "tag:k8s": [
+        "tag:k8s"
+      ]
+    }
   }
 }
