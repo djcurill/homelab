@@ -1,0 +1,10 @@
+apiVersion: traefik.io/v1alpha1
+kind: TLSStore
+metadata:
+  namespace: kube-system
+  # make this the default tls so so that every ingress resource does not
+  # need a copy of the certificates
+  name: default
+spec:
+  defaultCertificate:
+    secretName: danus-xyz-tls-prod

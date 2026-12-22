@@ -1,0 +1,29 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  namespace: kube-system # traefik needs access to this
+  name: danus-xyz-staging
+spec:
+  secretName: danus-xyz-tls-staging
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+  dnsNames:
+    - "danus.xyz"
+    - "*.danus.xyz"
+    - "*.lan.danus.xyz"
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  namespace: kube-system # traefik needs access to this
+  name: danus-xyz-prod
+spec:
+  secretName: danus-xyz-tls-prod
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  dnsNames:
+    - "danus.xyz"
+    - "*.danus.xyz"
+    - "*.lan.danus.xyz"
